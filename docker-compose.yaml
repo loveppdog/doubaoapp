@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./ai-backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./ai-backend/.env
+    restart: always
+
+  frontend:
+    build: ./ai-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: always
